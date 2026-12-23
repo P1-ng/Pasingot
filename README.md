@@ -49,8 +49,9 @@ have a health condition.
 
 ## For developers
 
-You can read the code here, but only the maker can publish versions. No permission is given to publish changed copies or to
-use the Pasingot name for them.
+You're welcome to use, change and share the code, as long as it isn't for profit: see [License](#license). Only the maker can
+publish updates to the official app. If you share a changed version, please give it its own name and app ID, so people can
+tell the two apart.
 
 Build a debug version with JDK 17, Gradle 9.9 and the Android 36 SDK: `gradle assembleDebug`. It installs beside the real
 app as "Test Watch", because it can also play a watch for testing Health Connect: see `FakeWatchActivity` in
@@ -69,3 +70,10 @@ app as "Test Watch", because it can also play a watch for testing Health Connect
 
 The maker publishes with `tools/release.ps1`. **Keep the `signing` folder backed up and private.** Without that key, nobody
 can update the app on people's phones.
+
+## License
+
+Copyright Ping. Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+
+In short, you can use, change and share Pasingot for any noncommercial purpose, but you can't sell it or make money from it.
+If you share it, include the license and its copyright notice. This summary isn't the license; the full text is what counts.
