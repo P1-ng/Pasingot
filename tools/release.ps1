@@ -32,7 +32,8 @@ $env:GH_TOKEN = gh auth token --user $Account
 Assert-Ok "GitHub sign-in for $Account"
 
 # Check against what phones already have, so an update can't be missed.
-$latest = gh release view --repo $repo --json tagName --jq .tagName 2>$null
+$latest = gh api "repos/$repo/releases" --jq '.[0].tag_name // empty'
+Assert-Ok 'Looking up releases'
 if ($latest) {
     $old = gh release download $latest --repo $repo --pattern update.json --output - | ConvertFrom-Json
     if ($code -le $old.versionCode) { throw "versionCode must be above $($old.versionCode)" }
