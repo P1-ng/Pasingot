@@ -1,0 +1,31 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+# Kept at releases that compile against Android 36, the platform this project uses.
+composeBom = "2026.01.00"
+activity = "1.12.4"
+core = "1.17.0"
+lifecycle = "2.10.0"
+serialization = "1.11.0"
+healthConnect = "1.1.0"
+fitness = "21.3.0"
+junit = "4.13.2"
+
+[libraries]
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
+lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+health-connect = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
+play-fitness = { module = "com.google.android.gms:play-services-fitness", version.ref = "fitness" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

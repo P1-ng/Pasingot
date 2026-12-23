@@ -1,0 +1,19 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+
+# Signing key and its password: back these up, never publish them.
+signing/
+
+# Built apps
+dist/
+
+# Never commit keys or built apps
+*.p12
+*.jks
+*.keystore
+keystore.properties
+*.apk
