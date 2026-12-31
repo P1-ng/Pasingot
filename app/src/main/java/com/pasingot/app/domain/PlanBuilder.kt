@@ -31,6 +31,7 @@ enum class Focus(val title: String, val groups: List<Group>) {
     CARDIO("Cardio", listOf(Group.CARDIO)),
     CARDIO_CORE("Cardio and core", listOf(Group.CARDIO, CORE)),
     MOBILITY("Strength and stretch", listOf(STRETCH, LEGS, PULL, STRETCH, CORE)),
+    FLEXIBILITY("Flexibility and mobility", listOf(Group.MOBILITY, STRETCH)),
     STRETCHING("Stretch and relax", listOf(STRETCH, STRETCH, WARMUP)),
 }
 
@@ -85,11 +86,11 @@ fun kcalFor(met: Double, kg: Double, seconds: Double) = met * kg * seconds / 360
 
 object PlanBuilder {
     private val cycles = mapOf(
-        Goal.LOSE_WEIGHT to listOf(Focus.SWEAT, Focus.FULL, Focus.CARDIO, Focus.LOWER, Focus.CARDIO_CORE),
-        Goal.BUILD_MUSCLE to listOf(Focus.UPPER, Focus.LOWER, Focus.FULL),
-        Goal.ENDURANCE to listOf(Focus.CARDIO, Focus.SWEAT, Focus.LOWER, Focus.CARDIO_CORE),
-        Goal.STAY_ACTIVE to listOf(Focus.FULL, Focus.CARDIO_CORE, Focus.UPPER, Focus.LOWER),
-        Goal.MOBILITY to listOf(Focus.MOBILITY, Focus.FULL, Focus.STRETCHING),
+        Goal.LOSE_WEIGHT to listOf(Focus.SWEAT, Focus.FULL, Focus.CARDIO, Focus.LOWER, Focus.CARDIO_CORE, Focus.FLEXIBILITY),
+        Goal.BUILD_MUSCLE to listOf(Focus.UPPER, Focus.LOWER, Focus.FULL, Focus.FLEXIBILITY),
+        Goal.ENDURANCE to listOf(Focus.CARDIO, Focus.SWEAT, Focus.LOWER, Focus.CARDIO_CORE, Focus.FLEXIBILITY),
+        Goal.STAY_ACTIVE to listOf(Focus.FULL, Focus.CARDIO_CORE, Focus.UPPER, Focus.LOWER, Focus.FLEXIBILITY),
+        Goal.MOBILITY to listOf(Focus.FLEXIBILITY, Focus.MOBILITY, Focus.FULL, Focus.STRETCHING),
     )
 
     /** Counts training days over time, so plans can take turns without skipping anything. */
@@ -207,8 +208,10 @@ object PlanBuilder {
 
         fun swap(e: Exercise) = swaps[e.id]?.let { Exercises[it] }?.takeIf { allowed(it, p) } ?: e
 
-        val stretchOnly = focus == Focus.STRETCHING
-        val edge = if (stretchOnly) 0 else if (minutes <= 10) 2 else if (minutes < 30) 3 else 4
+        val flexible = focus == Focus.FLEXIBILITY
+        val stretchOnly = focus == Focus.STRETCHING || flexible
+        // Flexibility warms up too, but its stretches come last anyway, so it needs no cool-down.
+        val edge = if (flexible) 2 else if (stretchOnly) 0 else if (minutes <= 10) 2 else if (minutes < 30) 3 else 4
         val volume = when (p.level) { Level.BEGINNER -> 0.85; Level.INTERMEDIATE -> 1.0; Level.ADVANCED -> 1.25 } * (1 + 0.06 * effort)
         val rest = when (p.goal) {
             Goal.LOSE_WEIGHT, Goal.ENDURANCE -> 20
@@ -222,13 +225,13 @@ object PlanBuilder {
             swap(e).let { PlannedSet(it, part, it.seconds, null, EDGE_REST) }
         }
         val warmup = side(WARMUP, Part.WARMUP)
-        val cooldown = side(STRETCH, Part.COOLDOWN)
+        val cooldown = if (flexible) emptyList() else side(STRETCH, Part.COOLDOWN)
 
         // Deal exercises in the order of the focus, never the same one twice.
         val queues = focus.groups.distinct().associateWith { ArrayDeque(ranked(it)) }
         val main = mutableListOf<Exercise>()
         var turn = 0
-        while (main.size < (if (stretchOnly) 12 else 8) && queues.values.any { it.isNotEmpty() }) {
+        while (main.size < (if (flexible) 24 else if (stretchOnly) 12 else 8) && queues.values.any { it.isNotEmpty() }) {
             queues.getValue(focus.groups[turn++ % focus.groups.size]).removeFirstOrNull()?.let { main += it }
         }
 
@@ -242,7 +245,7 @@ object PlanBuilder {
         }
 
         fun main(e: Exercise, round: Int, rounds: Int): PlannedSet {
-            val stretch = e.group == STRETCH || e.group == WARMUP
+            val stretch = e.group == STRETCH || e.group == WARMUP || e.group == Group.MOBILITY
             val seconds = e.seconds?.let { if (stretch) it else max(15, (it * volume * longer / 5).roundToInt() * 5) }
             // Timed two-sided moves split evenly, so keep them divisible by 10.
             val even = if (seconds != null && e.perSide) (seconds / 10.0).roundToInt() * 10 else seconds
@@ -259,8 +262,10 @@ object PlanBuilder {
             val chosen = main.take(count).map(::swap).distinctBy { it.id }
             for (rounds in 1..6) {
                 val sets = (1..rounds).flatMap { r -> chosen.map { main(it, r, rounds) } }
+                    // Moving first and holding still afterwards is kinder to cold muscles.
+                    .let { all -> if (flexible) all.sortedBy { it.exercise.group == STRETCH } else all }
                 val off = abs(sets.sumOf { it.workSeconds + it.restBefore } - budget) / 60.0
-                val shape = if (stretchOnly) (rounds - 1) * 0.6 else abs(rounds - 3) * 0.35
+                val shape = if (flexible) (rounds - 1) * 3.0 else if (stretchOnly) (rounds - 1) * 0.6 else abs(rounds - 3) * 0.35
                 if (off + shape < bestCost) {
                     bestCost = off + shape
                     best = sets

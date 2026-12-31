@@ -64,7 +64,8 @@ enum class Sex(val title: String) { FEMALE("Female"), MALE("Male"), UNSPECIFIED(
 
 enum class Group(val title: String) {
     CARDIO("Cardio"), LEGS("Legs"), PUSH("Chest and arms"), PULL("Back and arms"),
-    CORE("Core"), OUTSIDE("Outside"), WARMUP("Warm-up"), STRETCH("Stretch")
+    CORE("Core"), OUTSIDE("Outside"), WARMUP("Warm-up"),
+    MOBILITY("Mobility"), STRETCH("Stretch")
 }
 
 class Exercise(

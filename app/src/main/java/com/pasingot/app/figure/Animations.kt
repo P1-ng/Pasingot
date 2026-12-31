@@ -358,4 +358,127 @@ object Moves {
     val chestOpener = loop(
         p(60f, 43f, arms = Ang(-40f, -20f)) to 1300, p(60f, 43f, 94f, arms = Ang(-142f, -146f)) to 1700,
     )
+
+    // ---- More strength moves ----
+    val goodMorning = loop(
+        p(57f, 43f, legs = At(58f, 3f), arms = Ang(-40f, 110f)) to 1200,
+        p(45f, 39f, 18f, legs = At(58f, 3f), arms = Ang(-112f, 38f), head = 28f) to 1200,
+    )
+    private val hipsR = Ang(-52f, -150f)
+    private val hipsL = Ang(-128f, -30f)
+    val sideLegRaise = loop(
+        p(60f, 43f, arms = hipsR, armL = hipsL, legs = Ang(-88f), legL = At(56f, 3f)) to 900,
+        p(59f, 43f, 93f, arms = hipsR, armL = hipsL, legs = Ang(-48f), legL = At(56f, 3f)) to 900, front = true,
+    )
+    val donkeyKick = loop(allFours to 900, allFours.copy(legR = Ang(-178f, -262f), toeR = -190f) to 900)
+    private fun shift(right: Boolean) = p(
+        if (right) 73f else 47f, 23f, if (right) 84f else 96f, arms = At(if (right) 75f else 49f, 40f), armL = At(if (right) 71f else 45f, 40f),
+        legs = At(86f, 3f), legL = At(34f, 3f),
+    )
+    private val shiftMiddle = p(60f, 34f, arms = At(62f, 50f), armL = At(58f, 50f), legs = At(86f, 3f), legL = At(34f, 3f))
+    val sideLunge = loop(shiftMiddle to 750, shift(true) to 850, shiftMiddle to 750, shift(false) to 850, front = true)
+    private val highPlank = plankPose(20f, 6f, 20.5f, At(81f, 2.5f))
+    val shoulderTap = loop(
+        highPlank to 500, highPlank.copy(armR = At(85f, 24f)) to 500, highPlank to 500, highPlank.copy(armL = At(85f, 24f)) to 500,
+    )
+    val bearHold = loop(
+        p(46f, 27f, 2f, arms = At(71f, 2.5f), legs = Ang(-72f, -164f), toe = -70f, head = 2f) to 1500,
+        p(46f, 28f, 1f, arms = At(71f, 2.5f), legs = Ang(-72f, -163f), toe = -70f, head = 2f) to 1500,
+    )
+    val bridgeMarch = loop(
+        bridgeUp to 700, bridgeUp.copy(legR = Ang(105f, 0f), toeR = 70f) to 800,
+        bridgeUp to 700, bridgeUp.copy(legL = Ang(105f, 0f), toeL = 70f) to 800,
+    )
+    private fun drive(right: Boolean) = p(
+        60f, 43f, 86f, arms = Ang(-40f, -12f), legs = if (right) At(74f, 31f) else floorR, legL = if (right) floorR else At(74f, 31f),
+    )
+    private val reachUp = p(60f, 43f, arms = Ang(78f, 86f))
+    val kneeDrive = loop(reachUp to 500, drive(true) to 500, reachUp to 500, drive(false) to 500)
+    val hollowHold = loop(
+        p(62f, 6f, 164f, arms = Ang(158f), legs = Ang(18f), toe = 40f, head = 158f, curve = 1.5f) to 1400,
+        p(62f, 6f, 162f, arms = Ang(156f), legs = Ang(20f), toe = 42f, head = 156f, curve = 1.5f) to 1400,
+    )
+
+    // ---- More mobility ----
+    private fun hips(x: Float, y: Float) = p(x, y, 90f + (x - 60f), arms = hipsR, armL = hipsL, legs = At(70f, 3f), legL = At(50f, 3f))
+    val hipCircles = loop(hips(66f, 40f) to 500, hips(60f, 38f) to 500, hips(54f, 40f) to 500, hips(60f, 41.5f) to 500, front = true)
+    val legSwing = loop(
+        p(60f, 43f, 92f, arms = Ang(-60f, -20f), armL = At(39f, 60f), legs = Ang(-42f, -38f), legL = floorR, toe = 40f, toeL = 0f) to 800,
+        p(60f, 43f, 86f, arms = Ang(-60f, -20f), armL = At(39f, 60f), legs = Ang(-108f, -122f), legL = floorR, toe = -60f, toeL = 0f) to 800,
+        prop = Wall(37f, true),
+    )
+    private fun openUp(arm: Limb, head: Float) = p(
+        52f, 22f, 15f, arms = arm, armL = At(76f, 2.5f), legs = At(74f, 3f), legL = At(16f, 7f), toeL = -60f, head = head,
+    )
+    val lungeReach = loop(openUp(Ang(-80f), 10f) to 1400, openUp(Ang(88f), 40f) to 1600)
+    val threadNeedle = loop(
+        allFours.copy(armR = Ang(92f), head = 25f) to 1500, allFours.copy(armR = Ang(-112f, -160f), head = -30f) to 1500,
+    )
+    private val inchFold = p(17f, 42f, -58f, arms = At(34f, 5f), legs = At(22f, 3f), head = -80f)
+    private val inchPlank = plankPose(22f, 6f, 20.5f, At(83f, 2.5f))
+    val inchworm = loop(
+        p(22f, 43f, legs = At(22f, 3f)) to 900, inchFold to 1200, inchPlank to 1200, inchFold to 900,
+    )
+    private fun low(x: Float) = p(x, 15f, 90f + (x - 60f) * 0.6f, arms = At(x + 2, 31f), armL = At(x - 2, 31f), legs = At(76f, 3f), legL = At(44f, 3f))
+    val deepSquat = loop(low(63f) to 1500, low(57f) to 1500, front = true)
+    val ankleRock = loop(
+        p(48f, 23f, 88f, arms = At(66f, 27f), legs = At(68f, 3f), legL = Ang(-98f, 180f), toeL = 180f) to 1300,
+        p(56f, 22f, 80f, arms = At(76f, 26f), legs = At(68f, 3f), legL = Ang(-116f, 180f), toeL = 180f) to 1300,
+    )
+    private val turnFeet = jackIn.copy(legR = At(69f, 3f), legL = At(51f, 3f))
+    val standingTwist = loop(
+        turnFeet.copy(armR = Ang(0f), armL = Ang(-180f)) to 700, turnFeet.copy(armR = At(78f, 66f), armL = At(73f, 63f)) to 900,
+        turnFeet.copy(armR = Ang(0f), armL = Ang(-180f)) to 700, turnFeet.copy(armR = At(47f, 63f), armL = At(42f, 66f)) to 900, front = true,
+    )
+    val wallAngel = loop(
+        wide(Ang(-8f, 88f), Ang(-172f, -268f)) to 1300, wide(Ang(58f, 88f), Ang(-238f, -268f)) to 1300, front = true,
+    )
+    private fun dog(right: Boolean): Pose {
+        val bent = At(39f, 11f)
+        val flat = At(34f, 4f)
+        return p(
+            50f, 40f, -35f, arms = At(82f, 2.5f), legs = if (right) bent else flat, legL = if (right) flat else bent,
+            toe = if (right) -65f else -15f, toeL = if (right) -15f else -65f, head = -45f,
+        )
+    }
+    val dogWalk = loop(dog(true) to 900, dog(false) to 900)
+
+    // ---- More stretches ----
+    val seatedFold = loop(
+        p(38f, 8f, 68f, arms = At(66f, 16f), legs = Ang(-3f), toe = 85f) to 1800,
+        p(38f, 8f, 38f, arms = At(74f, 11f), legs = Ang(-3f), toe = 85f, head = 20f, curve = 3f) to 2200,
+    )
+    val butterfly = loop(
+        p(60f, 8f, arms = At(62f, 9f), armL = At(58f, 9f), legs = At(65.5f, 4f), legL = At(54.5f, 4f)) to 1200,
+        p(60f, 8f, arms = At(62f, 9f), armL = At(58f, 9f), legs = At(64f, 3.5f), legL = At(56f, 3.5f)) to 1200, front = true,
+    )
+    val figureFour = loop(
+        lieBent.copy(armR = Ang(30f, 8f), armL = Ang(30f, 8f), legL = At(88f, 3f), legR = At(80f, 21f)) to 1600,
+        lieBent.copy(armR = Ang(36f, 14f), armL = Ang(36f, 14f), legL = At(82f, 26f), legR = At(72f, 25f), toeL = 60f) to 2000,
+    )
+    val kneeToChest = loop(
+        p(60f, 6f, 180f, arms = At(50f, 20f), legs = Ang(112f, 0f), legL = Ang(0f), toe = 60f, toeL = 85f) to 1600,
+        p(60f, 6f, 180f, arms = At(46f, 22f), legs = Ang(128f, 14f), legL = Ang(0f), toe = 70f, toeL = 85f) to 1800,
+    )
+    val lyingHamstring = loop(
+        p(60f, 6f, 180f, arms = At(56f, 20f), legs = Ang(72f, 58f), legL = Ang(0f), toe = 130f, toeL = 85f) to 1700,
+        p(60f, 6f, 180f, arms = At(55f, 20f), legs = Ang(90f, 86f), legL = Ang(0f), toe = 165f, toeL = 85f) to 1900,
+    )
+    val calfStretch = loop(
+        p(57f, 39f, 76f, arms = At(88f, 60f), legs = At(72f, 3f), legL = At(44f, 3f)) to 1700,
+        p(60f, 38f, 74f, arms = At(88f, 60f), legs = At(72f, 3f), legL = At(44f, 3f)) to 1700, prop = Wall(91f, false),
+    )
+    val tricepsStretch = loop(
+        wide(Ang(74f, 238f), Ang(94f, 22f)) to 1600, wide(Ang(84f, 246f), Ang(98f, 28f)) to 1800, front = true,
+    )
+    val crossBody = loop(
+        wide(Ang(178f, 180f), Ang(-105f, 58f)) to 1600, wide(Ang(172f, 176f), Ang(-100f, 66f)) to 1800, front = true,
+    )
+    val neckTilt = loop(
+        jackIn to 900, jackIn.copy(head = 58f) to 1600, jackIn to 900, jackIn.copy(head = 122f) to 1600, front = true,
+    )
+    val pigeon = loop(
+        p(52f, 9f, 60f, arms = At(74f, 9f), legs = Ang(2f, -170f), legL = Ang(186f), toe = 180f, toeL = 184f) to 1700,
+        p(52f, 9f, 28f, arms = At(88f, 3f), legs = Ang(2f, -170f), legL = Ang(186f), toe = 180f, toeL = 184f, head = 12f) to 2200,
+    )
 }

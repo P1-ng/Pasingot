@@ -248,7 +248,7 @@ private object Kinds {
         "Walking" -> ExerciseSessionRecord.EXERCISE_TYPE_WALKING
         "Jogging", "Running" -> ExerciseSessionRecord.EXERCISE_TYPE_RUNNING
         "Cycling" -> ExerciseSessionRecord.EXERCISE_TYPE_BIKING
-        "Stretch and relax" -> ExerciseSessionRecord.EXERCISE_TYPE_STRETCHING
+        "Stretch and relax", "Flexibility and mobility" -> ExerciseSessionRecord.EXERCISE_TYPE_STRETCHING
         "Sweat session", "Cardio", "Cardio and core" -> ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING
         else -> ExerciseSessionRecord.EXERCISE_TYPE_CALISTHENICS
     }

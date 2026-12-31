@@ -36,6 +36,23 @@ class PlanTest {
         assertTrue("${off.size} off target\n" + off.take(12).joinToString("\n"), off.isEmpty())
     }
 
+    @Test fun `flexibility session warms up, moves, then stretches`() {
+        for (level in Level.entries) for (m in listOf(10, 20, 30, 45)) for (care in listOf(emptySet(), setOf(Care.KNEES), Care.entries.toSet())) {
+            val w = PlanBuilder.extra(Focus.FLEXIBILITY, m, Profile(level = level, care = care), 0, 5)
+            assertEquals(Part.WARMUP, w.sets.first().part)
+            val first = w.sets.filter { it.part == Part.MAIN }.map { it.exercise.group }
+            if (care.isEmpty() && m <= 20) assertEquals("$level $m", 1, w.rounds)
+            assertTrue("$level $m $care", first.toSet() == setOf(Group.MOBILITY, Group.STRETCH) && first == first.sortedBy { it == Group.STRETCH })
+        }
+    }
+
+    @Test fun `flexibility takes its turn for every goal`() {
+        for (goal in Goal.entries) {
+            val titles = (0L..69L).map { PlanBuilder.planFor(monday.plusDays(it), Profile(goal = goal), 0, setOf(1, 3, 5)).title }
+            assertTrue("$goal", "Flexibility and mobility" in titles)
+        }
+    }
+
     @Test fun `extra workouts fit their time`() {
         for (f in Focus.entries) for (m in listOf(7, 10, 15, 20, 30)) {
             val w = PlanBuilder.extra(f, m, Profile(level = Level.INTERMEDIATE), 0, 100)
@@ -55,10 +72,10 @@ class PlanTest {
     @Test fun `a mix alternates home and outside and still covers every focus`() {
         val days = setOf(1, 3, 5)
         val p = Profile(place = Place.BOTH, outdoors = setOf(Outdoor.WALK, Outdoor.CYCLE))
-        val plans = (0L..55L).map { monday.plusDays(it) }.filter { it.dayOfWeek.value in days }.map { PlanBuilder.planFor(it, p, 0, days) }
+        val plans = (0L..69L).map { monday.plusDays(it) }.filter { it.dayOfWeek.value in days }.map { PlanBuilder.planFor(it, p, 0, days) }
         for ((a, b) in plans.zipWithNext()) assertNotEquals(a.outside, b.outside)
         assertEquals(setOf("Walking", "Cycling"), plans.filter { it.outside }.map { it.title }.toSet())
-        assertEquals(4, plans.filter { !it.outside }.map { it.title }.toSet().size)
+        assertEquals(5, plans.filter { !it.outside }.map { it.title }.toSet().size)
     }
 
     @Test fun `sore knees never get a planned run, and a day can be switched`() {
@@ -78,9 +95,9 @@ class PlanTest {
 
     @Test fun `focus cycle covers the whole list in order`() {
         val days = setOf(1, 3, 5)
-        val seen = (0L..27L).map { monday.plusDays(it) }.filter { it.dayOfWeek.value in days }.map { PlanBuilder.focusOn(it, Goal.STAY_ACTIVE, days) }
+        val seen = (0L..34L).map { monday.plusDays(it) }.filter { it.dayOfWeek.value in days }.map { PlanBuilder.focusOn(it, Goal.STAY_ACTIVE, days) }
         for ((a, b) in seen.zipWithNext()) assertNotEquals(a, b)
-        assertEquals(4, seen.toSet().size)
+        assertEquals(5, seen.toSet().size)
     }
 
     @Test fun `harder effort means more work`() {

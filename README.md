@@ -13,6 +13,7 @@ Needs Android 8.0 or newer. [All versions and what changed](https://github.com/P
 
 - **Guided workouts** with an animated figure for every move, a quick demo, timers and a spoken coach
 - **At home**, with or without equipment. A chair, a backpack or water bottles will do.
+- **Flexibility and mobility** sessions, plus separate stretching
 - **Outside**: walking, jogging, running and cycling, with GPS distance and pace even when the screen is off
 - **Plans that adjust** when you say a workout was too easy or too hard, and that avoid sore areas
 - **Watches and rings** through Health Connect, including workouts done without your phone
