@@ -79,8 +79,8 @@ fun TodayScreen(model: AppViewModel, data: AppData) {
                     }
                     Text(workout.title, style = MaterialTheme.typography.displaySmall)
                     Note(
-                        if (workout.outside) "Outside  ·  about ${workout.minutes} min  ·  ${workout.rounds} rounds"
-                        else "About ${workout.minutes} min  ·  ${workout.overview.count { it.part == Part.MAIN }} moves  ·  ${workout.rounds} rounds",
+                        if (workout.outside) "Outside  ·  about ${workout.minutes} min  ·  ${workout.rounds} ${if (workout.rounds == 1) "round" else "rounds"}"
+                        else "About ${workout.minutes} min  ·  ${workout.overview.count { it.part == Part.MAIN }} moves  ·  ${workout.rounds} ${if (workout.rounds == 1) "round" else "rounds"}",
                     )
                     Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         MainButton("Start", { start(workout) }, Modifier.weight(1f), Icons.Play)
